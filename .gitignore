@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Büyük veri ve ara çıktı dosyaları (download_dataset.py / eda.py ile üretilir)
+data/*.csv
+outputs/eda_features.csv
+outputs/test_tahminleri.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

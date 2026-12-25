@@ -1,0 +1,73 @@
+==============================================================================
+ÖRNEK 1 — Yüksek Riskli Sahte Yorum (Doğru Pozitif / TP)
+==============================================================================
+Yorum (5 yıldız): "For $17 it was a bargain. The quality is good but it's not a perfect fit. The bottom is too tight and the plastic feels cheap and the plastic feels cheap."
+Tahmin: ŞÜPHELİ / SAHTE (CG) | Toplam Risk Skoru: 91.0 / 100 (Eşik: 42.0)
+Gerçek Etiket: CG (Sahte) -> [DOĞRU]
+  • Kural 1 (Bilgi Yoğunluğu): 88.0/100 (Katkı: +44.0)
+      - Kısa metin (31 kelime; özgün ortalama ~74).
+      - Çok düşük sözcük özgüllüğü (ort. kelime uzunluğu 3.77 karakter).
+      - Düşük sözcük çeşitliliği (TTR=0.68).
+      - Yüksek ifade tekrarı (tekrarlanan 2-gram oranı %13.3).
+  • Kural 2 (Kalıp Övgü & Şablon): 100.0/100 (Katkı: +35.0)
+      - 1 genel kalıp övgü tespit edildi: 'perfect fit'.
+      - 3 bilgisayar üretimi şablon ifadesi eşleşti: 'good but it' (12.6x), 'quality is good' (9.6x), 'the plastic' (7.0x).
+  • Kural 3 (Puan-Duygu Uyuşmazlığı): 80.0/100 (Katkı: +12.0)
+      - Güçlü uyuşmazlık: 5 yıldız verilmesine rağmen metin olumsuz (VADER=-0.65).
+
+==============================================================================
+ÖRNEK 2 — Düşük Yıldız + Olumlu Metin Uyuşmazlığı (TP)
+==============================================================================
+Yorum (2 yıldız): "I liked Snowman so I read it and thought it was good.  I have read all the books in this series and I am a fan of the TV show, so I read it.  It was great.  I am a fan of the book club and I am very interested in seeing"
+Tahmin: ŞÜPHELİ / SAHTE (CG) | Toplam Risk Skoru: 92.8 / 100 (Eşik: 42.0)
+Gerçek Etiket: CG (Sahte) -> [DOĞRU]
+  • Kural 1 (Bilgi Yoğunluğu): 90.0/100 (Katkı: +45.0)
+      - Orta-kısa metin (52 kelime).
+      - Çok düşük sözcük özgüllüğü (ort. kelime uzunluğu 3.10 karakter).
+      - Çok düşük sözcük çeşitliliği (TTR=0.56; yüksek kelime tekrarı).
+      - Yüksek ifade tekrarı (tekrarlanan 2-gram oranı %21.6).
+  • Kural 2 (Kalıp Övgü & Şablon): 100.0/100 (Katkı: +35.0)
+      - 7 bilgisayar üretimi şablon ifadesi eşleşti: 'good i have' (18.2x), 'very interested in' (14.5x), 'fan of the' (11.5x), 'i am very' (7.1x).
+  • Kural 3 (Puan-Duygu Uyuşmazlığı): 85.0/100 (Katkı: +12.8)
+      - Güçlü uyuşmazlık: 2 yıldız verilmesine rağmen metin belirgin biçimde olumlu (VADER=+0.95).
+
+==============================================================================
+ÖRNEK 3 — Düşük Riskli Özgün Yorum (Doğru Negatif / TN)
+==============================================================================
+Yorum (5 yıldız): "Just received one day ago. Setup went well. App & web portal are great. Needed a few questions answered by tech support & that went smooth. My interface with customer service prior to purchase was very informative. Their..."
+Tahmin: ÖZGÜN / GERÇEK (OR) | Toplam Risk Skoru: 0.0 / 100 (Eşik: 42.0)
+Gerçek Etiket: OR (Özgün) -> [DOĞRU]
+  • Kural 1 (Bilgi Yoğunluğu): 0.0/100 (Katkı: +0.0)
+      - Bilgi yoğunluğu normal (80 kelime, ort. 4.66 harf, TTR=0.84).
+  • Kural 2 (Kalıp Övgü & Şablon): 0.0/100 (Katkı: +0.0)
+      - Kalıp övgü veya şablon ifade tespit edilmedi.
+  • Kural 3 (Puan-Duygu Uyuşmazlığı): 0.0/100 (Katkı: +0.0)
+      - Puan ve metin duygusu tutarlı (5 yıldız, VADER=+0.94).
+
+==============================================================================
+ÖRNEK 4 — Hata Analizi: Kaçırılan Sahte Yorum (Yanlış Negatif / FN)
+==============================================================================
+Yorum (1 yıldız): "When using in an 18x18 window, the wide opening makes it a lot easier to see through the windows.  The polycarbonate design allows the windows to be easily opened and closed without having to flip over or rotate the wind..."
+Tahmin: ÖZGÜN / GERÇEK (OR) | Toplam Risk Skoru: 33.2 / 100 (Eşik: 42.0)
+Gerçek Etiket: CG (Sahte) -> [HATALI]
+  • Kural 1 (Bilgi Yoğunluğu): 20.0/100 (Katkı: +10.0)
+      - Orta-düşük sözcük çeşitliliği (TTR=0.77).
+      - Belirgin ifade tekrarı (tekrarlanan 2-gram oranı %5.1).
+  • Kural 2 (Kalıp Övgü & Şablon): 30.0/100 (Katkı: +10.5)
+      - 1 bilgisayar üretimi şablon ifadesi eşleşti: 'the wide' (25.0x).
+  • Kural 3 (Puan-Duygu Uyuşmazlığı): 85.0/100 (Katkı: +12.8)
+      - Güçlü uyuşmazlık: 1 yıldız verilmesine rağmen metin belirgin biçimde olumlu (VADER=+0.78).
+
+==============================================================================
+ÖRNEK 5 — Hata Analizi: Yanlış Alarm Verilen Özgün Yorum (Yanlış Pozitif / FP)
+==============================================================================
+Yorum (2 yıldız): "I purchased this for my new loveseat. Its add says "fits most loveseats" . I would argue that. The cover is quite small and barely covers 3/4 of the seating area. It would fit a mini couch, or a overstuffed chair but not..."
+Tahmin: ŞÜPHELİ / SAHTE (CG) | Toplam Risk Skoru: 67.8 / 100 (Eşik: 42.0)
+Gerçek Etiket: OR (Özgün) -> [HATALI]
+  • Kural 1 (Bilgi Yoğunluğu): 40.0/100 (Katkı: +20.0)
+      - Düşük sözcük özgüllüğü (ort. kelime uzunluğu 4.07 karakter).
+      - Düşük sözcük çeşitliliği (TTR=0.66).
+  • Kural 2 (Kalıp Övgü & Şablon): 100.0/100 (Katkı: +35.0)
+      - 5 bilgisayar üretimi şablon ifadesi eşleşti: 'the cover is' (25.0x), 'cover is' (14.8x), 'is very thin' (12.8x), 'this for my' (6.0x).
+  • Kural 3 (Puan-Duygu Uyuşmazlığı): 85.0/100 (Katkı: +12.8)
+      - Güçlü uyuşmazlık: 2 yıldız verilmesine rağmen metin belirgin biçimde olumlu (VADER=+0.70).
